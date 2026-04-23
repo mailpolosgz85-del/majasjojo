@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infografis Majas - JoJo Quest</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --text: #1e293b;
+      --accent: #ffcc00; 
+      --accent-glow: rgba(255, 204, 0, 0.8); 
+      --border: rgba(0, 0, 0, 0.08);
+      --jojo-purple: #3b0764; /* Ungu gelap Part 4 */
+      --jojo-pink: #d946ef;   /* Pink neon Crazy Diamond */
+    }
+
+    /* ANTI-SALIN */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+      overflow: hidden; /* Dikunci sebelum tekan Mulai */
+    }
+
+    /* === START SCREEN (JOJO EDITION) === */
+    #start-screen {
+      position: fixed;
+      top: 0; left: 0; 
+      width: 100vw; height: 100vh;
+      /* Background gradasi ungu-pink ala Jojo Part 4 */
+      background: linear-gradient(135deg, var(--jojo-purple) 0%, var(--jojo-pink) 100%);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 1.2s cubic-bezier(0.87, 0, 0.13, 1);
+      overflow: hidden;
+    }
+
+    /* === POSISI KARAKTER === */
+    .jojo-char {
+      position: absolute;
+      bottom: -20px;
+      height: 90vh; /* Hampir setinggi layar */
+      z-index: 1;
+      filter: drop-shadow(0 0 20px rgba(0,0,0,0.5));
+      transition: 0.5s ease;
+    }
+
+    #josuke {
+      left: 0;
+      animation: charEntranceLeft 1.5s ease-out;
+    }
+
+    #crazy-diamond {
+      right: 0;
+      animation: charEntranceRight 1.5s ease-out 0.3s backwards; /* Crazy Diamond muncul belakangan */
+    }
+
+    /* Animasi masuk karakter */
+    @keyframes charEntranceLeft {
+      0% { transform: translateX(-100%) translateY(50px); opacity: 0; }
+      100% { transform: translateX(0) translateY(0); opacity: 1; }
+    }
+    @keyframes charEntranceRight {
+      0% { transform: translateX(100%) translateY(50px); opacity: 0; }
+      100% { transform: translateX(0) translateY(0); opacity: 1; }
+    }
+
+    /* === KONTEN TENGAH === */
+    .start-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      z-index: 10; /* Di atas karakter */
+    }
+
+    .start-title {
+      font-size: clamp(3rem, 10vw, 5rem);
+      font-weight: 900;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 8px;
+      margin-bottom: 10px;
+      /* Glow tebal */
+      text-shadow: 0 0 20px var(--jojo-pink), 0 0 40px var(--jojo-purple);
+      animation: floatingTitle 4s ease-in-out infinite;
+    }
+
+    @keyframes floatingTitle {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.02); }
+    }
+
+    .btn-start {
+      background: var(--accent);
+      color: var(--jojo-purple);
+      padding: 22px 70px;
+      border-radius: 60px;
+      font-size: 1.6rem;
+      font-weight: 900;
+      border: 4px solid var(--jojo-purple); /* Border tegas ala komik */
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      text-transform: uppercase;
+      margin-top: 50px;
+      transition: 0.4s;
+      animation: jojoPulseGlow 2.5s infinite;
+    }
+
+    .btn-start:hover {
+      transform: scale(1.1) rotate(-3deg); /* Pose sedikit miring saat hover */
+      background: white;
+      color: var(--jojo-pink);
+      border-color: var(--jojo-pink);
+    }
+
+    @keyframes jojoPulseGlow {
+      0% { box-shadow: 0 0 20px var(--accent-glow); }
+      50% { box-shadow: 0 0 50px var(--jojo-pink); }
+      100% { box-shadow: 0 0 20px var(--accent-glow); }
+    }
+
+    /* === ONO-MATOPE "MENACING" (ゴゴゴゴ) === */
+    .menacing {
+      position: absolute;
+      font-size: 4rem;
+      color: var(--jojo-purple);
+      font-weight: 900;
+      opacity: 0.6;
+      text-shadow: 2px 2px 0 var(--jojo-pink);
+      z-index: 2;
+      animation: menacingFloat 5s linear infinite;
+    }
+
+    @keyframes menacingFloat {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Posisikan menacing secara acak */
+    .m1 { left: 10%; animation-delay: 0s; }
+    .m2 { left: 25%; animation-delay: 2s; }
+    .m3 { right: 20%; animation-delay: 1s; }
+    .m4 { right: 5%; animation-delay: 3s; }
+
+    /* Efek Menghilang */
+    #start-screen.fade-out {
+      transform: scale(1.5); /* Mengecil ke dalam */
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* === CONTENT UI (SAMA SEPERTI SEBELUMNYA) === */
+    header { text-align: center; padding: 120px 20px 60px; animation: entranceBlur 1.2s ease-out; }
+    @keyframes entranceBlur {
+      0% { opacity: 0; filter: blur(20px); transform: translateY(30px); }
+      100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+    }
+    .navbar { position: fixed; top: 20px; right: 20px; z-index: 1000; }
+    .nav-link { text-decoration: none; color: var(--text); background: white; padding: 12px 24px; border-radius: 12px; font-weight: 700; border: 1px solid var(--border); display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: 0.3s; }
+    .nav-link:hover { background: var(--accent); color: white; box-shadow: 0 0 25px var(--accent-glow); }
+    .container { padding: 20px; max-width: 900px; margin: 0 auto; }
+    .card { background: white; border-radius: 24px; padding: 35px; border: 1px solid var(--border); margin-bottom: 40px; transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); opacity: 0; filter: blur(15px); transform: translateY(40px); }
+    .card.show { opacity: 1; filter: blur(0); transform: translateY(0); }
+    .card:hover { border-color: var(--accent); box-shadow: 0 0 50px 10px var(--accent-glow); transform: translateY(-8px); }
+    .icon-box { width: 50px; height: 50px; background: rgba(255, 204, 0, 0.15); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: #b8860b; font-size: 24px; box-shadow: 0 0 15px var(--accent-glow); }
+    .card h2 { margin: 0 0 15px 0; font-size: 1.6rem; font-weight: 800; }
+    p { line-height: 1.7; color: #334155; }
+    ul { padding-left: 20px; line-height: 1.8; color: #475569; }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; border-radius: 12px; overflow: hidden; }
+    th, td { border: 1px solid var(--border); padding: 12px; text-align: left; }
+    th { background: rgba(255, 204, 0, 0.1); font-weight: 800; }
+    .visual-gallery { padding: 60px 20px; text-align: center; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1100px; margin: 0 auto; }
+    .gallery-item { position: relative; border-radius: 24px; overflow: hidden; height: 350px; border: 1px solid var(--border); }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+    .overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 70%, transparent 100%); color: white; padding: 40px 20px 20px; text-align: left; }
+    .overlay span { color: var(--accent); font-size: 0.85rem; font-weight: 900; text-transform: uppercase; display: block; margin-bottom: 5px; }
+    .overlay p { margin: 0; color: #f1f5f9; font-style: italic; font-size: 0.95rem; }
+    footer { text-align: center; padding: 60px 20px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+
+<div id="start-screen">
+  
+  <img src="josuke.png" alt="Josuke Higashikata" id="josuke" class="jojo-char">
+  
+  <img src="crazy_diamond.png" alt="Crazy Diamond" id="crazy-diamond" class="jojo-char">
+  
+  <div class="menacing m1">ゴゴゴゴ</div>
+  <div class="menacing m2">ゴゴゴゴ</div>
+  <div class="menacing m3">ゴゴゴゴ</div>
+  <div class="menacing m4">ゴゴゴゴ</div>
+
+  <div class="start-content">
+    <h1 class="start-title">MENGENAL TENTANG MAJAS</h1>
+    <p style="color: #cbd5e1; font-size: 1.2rem; text-shadow: 1px 1px 0 #000;">MATERI : MAJAS</p>
+    <button class="btn-start" onclick="startGame()">
+      <i class="ri-play-fill"></i> MULAI BELAJAR
+    </button>
+  </div>
+</div>
+
+<nav class="navbar">
+  <a href="kelompok.html" class="nav-link">
+    Kelompok Saya <i class="ri-arrow-right-line"></i>
+  </a>
+</nav>
+
+<header>
+  <h1>Infografis Majas</h1>
+  <p>Seni mengolah kata agar bahasa lebih indah dan bermakna</p>
+</header>
+
+<div class="container">
+  <div class="card reveal">
+    <div class="icon-box"><i class="ri-book-open-line"></i></div>
+    <h2>1. Pengertian Majas</h2>
+    <p>Secara linguistik, majas adalah pemanfaatan kekayaan bahasa untuk memperoleh efek tertentu yang membuat sebuah karya sastra atau kalimat menjadi lebih hidup. Majas beroperasi dengan menggeser makna dari <b>Denotatif</b> (makna asli) menjadi <b>Konotatif</b> (makna tambahan).</p>
+  </div>
+
+  <div class="card reveal">
+    <div class="icon-box"><i class="ri-list-check-3"></i></div>
+    <h2>2. Landasan & Ciri Utama</h2>
+    <ul>
+      <li><b>Diksi Imajinatif:</b> Memilih kata yang mampu membangkitkan citraan visual atau sensorik secara mendalam.</li>
+      <li><b>Penyimpangan Makna:</b> Menggunakan perumpamaan di luar logika literal (contoh: benda mati bernapas).</li>
+      <li><b>Struktur Retoris:</b> Pola penekanan melalui perbandingan, pertentangan, atau pengulangan (repetisi).</li>
+    </ul>
+  </div>
+
+  <div class="card reveal">
+    <div class="icon-box"><i class="ri-layout-grid-line"></i></div>
+    <h2>3. Klasifikasi & Contoh</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+      <div>
+        <h3 style="color: #eab308; font-size: 1.1rem;">Perbandingan</h3>
+        <p style="font-size: 0.85rem;"><b>Personifikasi:</b> Benda mati berlagak manusia.<br><b>Metafora:</b> Analogi langsung tanpa kata pembanding.</p>
+      </div>
+      <div>
+        <h3 style="color: #eab308; font-size: 1.1rem;">Pertentangan</h3>
+        <p style="font-size: 0.85rem;"><b>Hiperbola:</b> Dilebih-lebihkan secara ekstrem.<br><b>Litotes:</b> Merendahkan fakta untuk sopan santun.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <div class="icon-box"><i class="ri-table-line"></i></div>
+    <h2>4. Tabel Analisis Linguistik</h2>
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr><th>Nama Majas</th><th>Mekanisme Kerja</th><th>Tujuan Komunikasi</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Personifikasi</td><td>Humanisasi</td><td>Menghidupkan suasana</td></tr>
+          <tr><td>Metafora</td><td>Substitusi</td><td>Menyingkat deskripsi</td></tr>
+          <tr><td>Hiperbola</td><td>Amplifikasi</td><td>Kesan Dramatis</td></tr>
+          <tr><td>Litotes</td><td>Reduksi</td><td>Menjaga Kesantunan</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<section class="visual-gallery">
+  <h2 style="font-weight: 800; margin-bottom: 30px;">Representasi Visual</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item card reveal">
+      <img src="https://picsum.photos/id/452/600/400" alt="Personifikasi">
+      <div class="overlay">
+        <span>Personifikasi</span>
+        <p>"Pena itu menari dengan indahnya di atas kertas."</p>
+      </div>
+    </div>
+    <div class="gallery-item card reveal">
+      <img src="https://picsum.photos/id/24/600/400" alt="Metafora">
+      <div class="overlay">
+        <span>Metafora</span>
+        <p>"Buku adalah jendela dunia bagi pencari ilmu."</p>
+      </div>
+    </div>
+    <div class="gallery-item card reveal">
+      <img src="https://picsum.photos/id/10/600/400" alt="Hiperbola">
+      <div class="overlay">
+        <span>Hiperbola</span>
+        <p>"Cita-citanya setinggi langit biru yang luas."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 Tugas Bahasa Indonesia - SMP 17 Malang</footer>
+
+<script>
+  // FUNGSI MULAI GAME
+  function startGame() {
+    const startScreen = document.getElementById('start-screen');
+    startScreen.classList.add('fade-out'); // Efek mengecil ke dalam
+    document.body.style.overflow = 'auto'; // Buka scroll
+    
+    // Aktifkan observer setelah animasi start screen selesai
+    setTimeout(() => {
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }, 800);
+  }
+
+  // Observer untuk Animasi Card
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('show'); });
+  }, { threshold: 0.1 });
+
+  // LOGIKA BINTANG PIJAR (KLIK & SCROLL)
+  function createStar(x, y) {
+    const star = document.createElement('i');
+    star.className = 'ri-star-fill'; 
+    star.style.position = 'fixed';
+    star.style.left = x + 'px'; star.style.top = y + 'px';
+    star.style.color = 'var(--accent)';
+    star.style.fontSize = Math.random() * (50 - 30) + 30 + 'px';
+    star.style.pointerEvents = 'none'; star.style.zIndex = '10000';
+    star.style.filter = 'drop-shadow(0 0 15px var(--accent-glow))';
+    star.style.transition = 'all 0.8s ease-out';
+    document.body.appendChild(star);
+    setTimeout(() => {
+      star.style.transform = `translate(${(Math.random()-0.5)*200}px, ${(Math.random()-0.5)*200}px) scale(0) rotate(360deg)`;
+      star.style.opacity = '0';
+    }, 10);
+    setTimeout(() => star.remove(), 800);
+  }
+
+  window.addEventListener('mousedown', (e) => createStar(e.clientX, e.clientY));
+  window.addEventListener('touchmove', (e) => {
+    if (Math.random() > 0.85) createStar(e.touches[0].clientX, e.touches[0].clientY);
+  });
+  window.addEventListener('scroll', () => {
+    if (Math.random() > 0.9) createStar(Math.random() * window.innerWidth, Math.random() * window.innerHeight);
+  });
+</script>
+
+</body>
+</html>
