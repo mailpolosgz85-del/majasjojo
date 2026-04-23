@@ -1,0 +1,2 @@
+# majasjojo
+belajar 
